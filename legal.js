@@ -67,7 +67,7 @@ window.LegalPages = (() => {
 <p>Questions about these terms: ${mail}.</p>
 
 <h2 id="source">13. Open-source licence and source code</h2>
-<p>${C.brand} is free software. Its source code is published under the GNU Affero General Public License version 3 (AGPL-3.0), because it includes MuPDF, which is distributed under that licence. You can get the complete source code of the version running on this website here: <a href="${C.sourceUrl}" rel="noopener">${C.sourceUrl}</a>.</p>`,
+<p>${C.brand} is free software. Its source code is published under the GNU Affero General Public License version 3 (AGPL-3.0), because it includes MuPDF, which is distributed under that licence. You can get the complete source code of the version running on this website here: <a href="${C.sourceUrl}" rel="noopener">${C.sourceUrl}</a>. The development history is on GitHub: <a href="https://github.com/napilbritel/ai-pdf-guru" rel="noopener">github.com/napilbritel/ai-pdf-guru</a>.</p>`,
     },
     {
       slug: 'refund', title: 'Refund Policy', fr: 'Politique de remboursement',

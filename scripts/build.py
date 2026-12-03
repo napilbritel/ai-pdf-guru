@@ -24,7 +24,7 @@ EMAIL = "contact@aipdfguru.com"
 # official profiles (GitHub, X, LinkedIn, Facebook, YouTube…) — add the URLs once they exist; Google uses them to recognise the brand
 SOCIAL = []
 # public code repository (put the GitHub URL here once it exists); until then the downloadable source archive is used
-REPO = ""
+REPO = "https://github.com/napilbritel/ai-pdf-guru"
 SOURCE_ZIP = SITE + "/source/ai-pdf-guru-source.zip"
 LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
 FOUNDED = "2026"

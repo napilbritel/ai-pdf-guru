@@ -5,6 +5,7 @@ window.InfoPages = (() => {
   'use strict';
   const EMAIL = 'contact@aipdfguru.com';
   const SOURCE = '/source/ai-pdf-guru-source.zip';
+  const REPO = 'https://github.com/napilbritel/ai-pdf-guru';
   // languages that have a /compare/ page (others link to the English one)
   const COMPARE_LANGS = ['en', 'fr', 'es', 'pt', 'de', 'ar'];
 
@@ -117,13 +118,13 @@ window.InfoPages = (() => {
     let body = '';
     if (id === 'pricing') {
       body = `<ul class="checks">${x.points.map((p) => `<li>${fill(p)}</li>`).join('')}</ul>
-        <h2>${fill(x.whyH)}</h2><p>${fill(x.why)} <a href="${SOURCE}">${fill(get('about').sourceLink)}</a></p>
+        <h2>${fill(x.whyH)}</h2><p>${fill(x.why)} <a href="${SOURCE}">${fill(get('about').sourceLink)}</a> · <a href="${REPO}" rel="noopener">GitHub</a></p>
         <h2>${fill(x.refundH)}</h2>${note()}`;
     } else if (id === 'about') {
       body = `<h2>${fill(x.whoH)}</h2><p>${fill(x.who)}</p>
         <h2>${fill(x.whyH)}</h2><p>${fill(x.why)}</p>
         <h2>${fill(x.howH)}</h2><p>${fill(x.how)}</p>
-        <h2>${fill(x.factsH)}</h2>${table(x.facts)}<p><a href="${SOURCE}">${fill(x.sourceLink)}</a> · <a href="/pricing/">${fill(get('nav').pricing)}</a> · ${compareLink(fill(get('nav').compare))}</p>
+        <h2>${fill(x.factsH)}</h2>${table(x.facts)}<p><a href="${SOURCE}">${fill(x.sourceLink)}</a> · <a href="${REPO}" rel="noopener">GitHub</a> · <a href="/pricing/">${fill(get('nav').pricing)}</a> · ${compareLink(fill(get('nav').compare))}</p>
         <h2>${fill(x.contactH)}</h2><p>${fill(x.contact)}</p>
         <p><a href="/legal/terms/">${I18n.T('Terms')}</a> · <a href="/legal/privacy/">${I18n.T('Privacy')}</a> · <a href="/legal/cookies/">${I18n.T('Cookies')}</a></p>
         ${note()}`;
