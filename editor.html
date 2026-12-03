@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI PDF Guru – PDF Editor</title>
+  <meta name="theme-color" content="#eb1000" />
+  <meta name="description" content="Free online PDF editor: change existing text, add text, images, shapes, comments and signatures. Files stay on your device." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/min/styles.css?v=20261203125935" />
+  <script src="/min/logo.js?v=20261203125935"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+  <!-- ============ Header ============ -->
+  <header class="hdr">
+    <a href="/" class="hdr-logo" title="AI PDF Guru — Home" aria-label="AI PDF Guru home" data-logo="mark"></a>
+    <div class="hdr-file">
+      <span class="hdr-app">AI PDF Guru</span><span id="fileName" class="file-name">No document</span>
+    </div>
+    <nav class="hdr-menu">
+      <div class="dd">
+        <button class="hdr-btn">File ▾</button>
+        <div class="dd-list">
+          <label class="dd-item">Open / add files…<input id="fileInput" type="file" accept="application/pdf,image/*" multiple hidden /></label>
+          <button class="dd-item" data-cmd="export">Download PDF <kbd>⌘S</kbd></button>
+          <button class="dd-item" data-cmd="close">Close document</button>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="hdr-btn">Tools ▾</button>
+        <div class="dd-list">
+          <button class="dd-item" data-cmd="watermark">Add watermark</button>
+          <button class="dd-item" data-cmd="pagenums">Add page numbers</button>
+          <hr />
+          <button class="dd-item" data-cmd="blank">Insert blank page</button>
+          <button class="dd-item" data-cmd="extract">Extract checked pages</button>
+          <button class="dd-item" data-cmd="split">Split into single pages</button>
+          <button class="dd-item" data-cmd="deleteChecked">Delete checked pages</button>
+        </div>
+      </div>
+    </nav>
+    <div class="hdr-right">
+      <button class="icon-btn" id="btnUndo" title="Undo (⌘Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button class="icon-btn" id="btnRedo" title="Redo (⌘⇧Z)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      <button class="btn-primary" data-cmd="export"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ============ Left rail + panel ============ -->
+    <aside class="rail">
+      <button class="rail-btn active" id="railThumbs" title="Page thumbnails"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="8" rx="1"/><rect x="13" y="3" width="7" height="8" rx="1"/><rect x="4" y="13" width="7" height="8" rx="1"/><rect x="13" y="13" width="7" height="8" rx="1"/></svg></button>
+    </aside>
+    <aside class="lpanel" id="lpanel">
+      <div class="lpanel-head">
+        <b>Pages</b>
+        <span id="pageCount" class="muted"></span>
+        <label class="muted chk-all"><input type="checkbox" id="checkAll" /> All</label>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+    </aside>
+
+    <!-- ============ Document area ============ -->
+    <main class="doc" id="doc">
+      <div class="toolbar" id="toolbar">
+        <button class="tb" data-tool="select" title="Select (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg></button>
+        <button class="tb" data-tool="edittext" title="Edit PDF text (E)"><svg viewBox="0 0 24 24"><path d="M3 5V3h11v2M8.5 3v15M6 18h5M14 19l6-6 2 2-6 6h-2z"/></svg><span>Edit text</span></button>
+        <button class="tb" data-tool="text" title="Add text (T)"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M9 20h6"/></svg></button>
+        <span class="tb-sep"></span>
+        <button class="tb" data-tool="note" title="Comment / sticky note (N)"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></button>
+        <button class="tb" data-tool="highlight" title="Highlight (H)"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H6v-6zM3 21h9"/></svg></button>
+        <button class="tb" data-tool="draw" title="Draw (D)"><svg viewBox="0 0 24 24"><path d="M3 20c3 0 4-3 6-6s4-6 6-6 3 2 3 4-2 3-4 3"/></svg></button>
+        <button class="tb" data-tool="rect" title="Rectangle (R)"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button>
+        <button class="tb" data-tool="ellipse" title="Ellipse (O)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg></button>
+        <button class="tb" data-tool="line" title="Line / arrow (L)"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M12 5h7v7"/></svg></button>
+        <button class="tb" data-tool="whiteout" title="White-out (W)"><svg viewBox="0 0 24 24"><path d="M7 21h12M4 15l9-9 6 6-7 7H8z"/></svg></button>
+        <span class="tb-sep"></span>
+        <label class="tb" title="Insert image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg><input id="imageInput" type="file" accept="image/*" hidden /></label>
+        <button class="tb" id="btnSign" title="Fill &amp; Sign"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 6-9s-1 8 1 8 3-4 4-4 1 3 3 3 2-1 3-2M3 21h18"/></svg><span>Sign</span></button>
+      </div>
+
+      <div id="empty" class="empty">
+        <label class="drop">
+          <div class="drop-ico">＋</div>
+          <b>Open a PDF to start editing</b>
+          <span>Drag a file here or click to choose. Images work too.</span>
+          <input id="fileInput2" type="file" accept="application/pdf,image/*" multiple hidden />
+        </label>
+      </div>
+      <div id="pages" class="pages"></div>
+
+      <div class="navbar" id="navbar" hidden>
+        <input id="pageInput" type="text" value="1" aria-label="Page number" /> <span id="pageTotal">/ 1</span>
+        <span class="nb-sep"></span>
+        <button class="icon-btn" id="zoomOut" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button class="zoom-val" id="zoomVal" title="Fit width">100%</button>
+        <button class="icon-btn" id="zoomIn" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </main>
+
+    <!-- ============ Right properties panel ============ -->
+    <aside class="rpanel" id="rpanel"></aside>
+  </div>
+
+  <!-- Signature modal -->
+  <div class="modal" id="signModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head"><b>Create signature</b><button class="icon-btn" id="signCancel">✕</button></div>
+      <div class="sign-tabs"><button class="stab active" data-m="draw">Draw</button><button class="stab" data-m="type">Type</button></div>
+      <div id="signDraw"><canvas id="signPad" width="640" height="220"></canvas></div>
+      <div id="signType" hidden><input id="signText" type="text" placeholder="Type your name" /><div id="signPreview" class="sign-preview"></div></div>
+      <div class="modal-actions">
+        <input type="color" id="signColor" value="#0b3d91" title="Ink color" aria-label="Ink color" />
+        <button class="btn" id="signClear">Clear</button>
+        <span class="spacer"></span>
+        <button class="btn-primary" id="signOk">Place signature</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">Working…</span></div>
+
+  <script src="/min/handoff.js?v=20261203125935"></script>
+  <script src="/min/app.js?v=20261203125935"></script>
+  <script src="/min/cookie-banner.js?v=20261203125935"></script>
+  <script src="/min/pwa.js?v=20261203125935"></script>
+</body>
+</html>
